@@ -115,32 +115,23 @@
                 <!-- Basic result injected here -->
             </div>
 
-            <!-- AI Section -->
-            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 sm:p-8 border border-blue-100 shadow-inner">
+            <!-- AI Prompt Copy Section -->
+            <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 sm:p-8 border border-indigo-100 shadow-inner">
                 <div class="flex flex-col items-center text-center">
                     <div class="relative">
                         <img src="https://api.dicebear.com/7.x/bottts/svg?seed=ai-helper&backgroundColor=c7d2fe" alt="AI" class="w-24 h-24 rounded-full mb-4 shadow bg-white border-4 border-indigo-100">
-                        <i class="fa-solid fa-wand-magic-sparkles absolute top-0 right-0 text-yellow-500 text-xl bg-white rounded-full p-1 shadow"></i>
+                        <i class="fa-solid fa-copy absolute top-0 right-0 text-indigo-500 text-xl bg-white rounded-full p-1 shadow"></i>
                     </div>
-                    <h3 class="text-xl font-bold text-indigo-800 mb-2">ให้พี่ AI วิเคราะห์ฉบับเจาะลึกไหม? 🤖✨</h3>
-                    <p class="text-gray-600 max-w-lg mb-6">พี่ AI จะเอาคำตอบทั้ง 25 ข้อของหนูมารวมกัน เพื่อเขียนรายงานแนะนำสายการเรียน คณะ และอาชีพที่เหมาะกับหนูแบบ Personalize สุดๆ!</p>
-                    <button onclick="askAI()" id="ai-btn" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-indigo-700 hover:-translate-y-1 transition-all flex items-center">
-                        <i class="fa-solid fa-brain mr-2"></i> สรุปผลวิเคราะห์เชิงลึกด้วย AI
+                    <h3 class="text-xl font-bold text-indigo-800 mb-2">ให้ AI ของหนูช่วยวิเคราะห์เจาะลึก! 🤖✨</h3>
+                    <p class="text-gray-600 max-w-lg mb-6">ระบบได้รวบรวมคำตอบทั้ง 25 ข้อของหนูและสร้างเป็น <strong>"คำสั่ง (Prompt)"</strong> ไว้ให้แล้ว กดปุ่มคัดลอกด้านล่าง แล้วนำไปวางในช่องแชทของ ChatGPT, Gemini หรือ Claude ได้เลย!</p>
+                    
+                    <div class="w-full relative mb-6">
+                        <textarea id="ai-prompt-text" readonly class="w-full h-40 p-4 text-sm text-gray-600 bg-white border-2 border-indigo-200 rounded-xl focus:outline-none focus:border-indigo-400 resize-none font-mono shadow-inner leading-relaxed">กำลังสร้างข้อความ...</textarea>
+                    </div>
+
+                    <button onclick="copyPrompt()" id="copy-btn" class="bg-indigo-600 text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-indigo-700 hover:-translate-y-1 transition-all flex items-center">
+                        <i class="fa-solid fa-clipboard mr-2"></i> คัดลอก Prompt ไปใช้เลย
                     </button>
-                </div>
-
-                <!-- Loading State -->
-                <div id="ai-loading" class="hidden flex-col items-center py-6">
-                    <div class="relative w-16 h-16 mb-4">
-                        <div class="absolute inset-0 border-4 border-indigo-200 rounded-full"></div>
-                        <div class="absolute inset-0 border-4 border-indigo-600 rounded-full border-t-transparent animate-spin"></div>
-                    </div>
-                    <p class="text-indigo-700 font-medium animate-pulse">พี่ AI กำลังรวบรวมข้อมูล 25 ข้อ และคิดคำแนะนำให้หนูอยู่นะ...</p>
-                </div>
-
-                <!-- AI Result Content -->
-                <div id="ai-result-content" class="hidden mt-8 bg-white rounded-xl p-6 sm:p-8 shadow border border-indigo-100 markdown-body text-left">
-                    <!-- AI response injected here -->
                 </div>
             </div>
             
@@ -316,29 +307,37 @@
                 sci: {
                     title: "🧪 สายลอจิก & นวัตกรรม",
                     subtitle: "นักคิดวิเคราะห์ผู้ไขความลับของโลก",
-                    desc: "หนูมีความโดดเด่นในด้านความเป็นเหตุเป็นผล ทนทานต่อการแก้โจทย์ยากๆ และชอบมองหาความจริงผ่านข้อมูล เหมาะกับการเรียนสายวิทย์-คณิต หรือวิศวกรรมศาสตร์ เพราะหนูมีศักยภาพที่จะสร้างนวัตกรรมใหม่ๆ ให้กับโลกใบนี้!",
+                    desc: "หนูมีความโดดเด่นในด้านความเป็นเหตุเป็นผล ทนทานต่อการแก้โจทย์ยากๆ และชอบมองหาความจริงผ่านข้อมูล ชอบวิเคราะห์สิ่งต่างๆ อย่างเป็นระบบ",
+                    strengths: "มีตรรกะดีเยี่ยม, แก้ปัญหาที่ซับซ้อนได้เก่ง, ตัดสินใจโดยใช้ข้อมูลเป็นหลัก (Data-driven), มีสมาธิจดจ่อกับเรื่องที่สนใจได้ลึกซึ้ง",
+                    weaknesses: "บางครั้งอาจจะมองข้ามความรู้สึกของคนรอบข้าง หรือด่วนสรุปโดยใช้เหตุผลมากเกินไปจนลืมความยืดหยุ่นทางอารมณ์",
                     careers: "วิศวกร, โปรแกรมเมอร์, แพทย์เฉพาะทาง, นักวิจัย, Data Scientist",
                     color: "blue"
                 },
                 art: {
                     title: "🎨 สายสร้างสรรค์ & ศิลปะ",
                     subtitle: "จิตรกรผู้แต่งแต้มสีสันให้โลกใบนี้",
-                    desc: "หนูมีมุมมองที่ไม่เหมือนใคร รักอิสระ และสามารถถ่ายทอดอารมณ์ผ่านผลงานได้อย่างยอดเยี่ยม สายศิลป์-ภาษา หรือศิลปกรรม/สถาปัตย์ คือพื้นที่ปล่อยของของหนู อย่าให้กรอบของสังคมมาจำกัดจินตนาการของหนูนะ!",
-                    careers: "กราฟิกดีไซเนอร์, คอนเทนต์ครีเอเตอร์, สถาปนิก, นักเขียน, ศิลปิน",
+                    desc: "หนูมีมุมมองที่ไม่เหมือนใคร รักอิสระ และสามารถถ่ายทอดอารมณ์ผ่านผลงานได้อย่างยอดเยี่ยม มีความเป็นตัวของตัวเองสูงและไม่ชอบการถูกตีกรอบ",
+                    strengths: "มีความคิดสร้างสรรค์สูง, มีเซนส์ด้านสุนทรียภาพ, สร้างไอเดียใหม่ๆ ได้เก่ง, เข้าใจและสื่อสารอารมณ์ผ่านผลงานได้ดีเยี่ยม",
+                    weaknesses: "อาจจะทำงานตามอารมณ์ หมดไฟได้ง่าย (Artblock) และบางครั้งอาจจะอึดอัดกับงานที่เป็นรูทีนหรือต้องทำตามกฎเป๊ะๆ",
+                    careers: "กราฟิกดีไซเนอร์, คอนเทนต์ครีเอเตอร์, สถาปนิก, นักเขียน, ศิลปิน, ผู้กำกับ",
                     color: "pink"
                 },
                 biz: {
                     title: "💼 สายธุรกิจ & ความก้าวหน้า",
                     subtitle: "ผู้นำวิสัยทัศน์ไกล นักบริหารแห่งอนาคต",
-                    desc: "หนูเกิดมาพร้อมกับทักษะการมองเห็นโอกาส รักความก้าวหน้า กล้าได้กล้าเสีย และมีความเป็นผู้นำสูง สายศิลป์-คำนวณ หรือบริหารธุรกิจ จะช่วยติดปีกให้หนูบินไปสู่ความมั่งคั่งและเป้าหมายที่หนูฝันไว้ได้อย่างแน่นอน!",
-                    careers: "เจ้าของธุรกิจ (CEO), นักการตลาด, ที่ปรึกษาการเงิน, นักวิเคราะห์กลยุทธ์",
+                    desc: "หนูเกิดมาพร้อมกับทักษะการมองเห็นโอกาส รักความก้าวหน้า กล้าได้กล้าเสีย และมีความเป็นผู้นำสูง ชอบการแข่งขันและการเติบโตแบบก้าวกระโดด",
+                    strengths: "มีความเป็นผู้นำสูง, กล้าตัดสินใจและรับความเสี่ยง, มีทักษะการเจรจาต่อรอง, บริหารจัดการคนและเวลาเพื่อให้เกิดผลลัพธ์ได้ดี",
+                    weaknesses: "อาจจะจริงจังหรือกดดันตัวเองมากเกินไปเวลาผลลัพธ์ไม่เป็นไปตามเป้าหมาย เสี่ยงต่อภาวะหมดไฟ (Burnout) จากการแข่งขัน",
+                    careers: "เจ้าของธุรกิจ (CEO), นักการตลาด, ที่ปรึกษาการเงิน, นักวิเคราะห์กลยุทธ์, ผู้จัดการโครงการ (PM)",
                     color: "yellow"
                 },
                 care: {
                     title: "💖 สายซัพพอร์ต & บริการสังคม",
                     subtitle: "หัวใจที่อบอุ่น ผู้เยียวยาโลกใบนี้",
-                    desc: "ความเห็นอกเห็นใจ (Empathy) คือพลังวิเศษของหนู หนูทนทานต่ออารมณ์ผู้คนและพร้อมเสียสละเพื่อส่วนรวม สายวิทยาศาสตร์สุขภาพ มนุษยศาสตร์ หรือครุศาสตร์ จะเป็นที่ที่หนูได้สร้างคุณค่าและรอยยิ้มให้กับโลกใบนี้!",
-                    careers: "พยาบาล, นักจิตวิทยา, คุณครู, นักสังคมสงเคราะห์, ฝ่ายทรัพยากรบุคคล (HR)",
+                    desc: "ความเห็นอกเห็นใจ (Empathy) คือพลังวิเศษของหนู หนูทนทานต่ออารมณ์ผู้คนและพร้อมเสียสละเพื่อส่วนรวม เป็นที่พึ่งพิงทางใจให้กับคนรอบข้างได้เสมอ",
+                    strengths: "รับฟังเก่ง, เข้าใจและใส่ใจความรู้สึกผู้อื่น, มีความอดทนสูง, ทำงานร่วมกับผู้อื่นได้ดี, เป็นกาวใจประสานความขัดแย้งในทีมได้",
+                    weaknesses: "บางครั้งอาจจะแคร์คนอื่นมากเกินไปจนลืมดูแลความรู้สึกตัวเอง หรือแบกรับปัญหาของคนอื่นมาเครียดเอง",
+                    careers: "พยาบาล, นักจิตวิทยา, คุณครู, นักสังคมสงเคราะห์, ฝ่ายทรัพยากรบุคคล (HR), เจ้าหน้าที่บริการลูกค้า",
                     color: "green"
                 }
             };
@@ -349,8 +348,19 @@
                 <div class="inline-block bg-${result.color}-100 text-${result.color}-800 px-4 py-1 rounded-full text-sm font-bold mb-4">อัตลักษณ์เด่นที่สุดของคุณ</div>
                 <h3 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-2">${result.title}</h3>
                 <p class="text-${result.color}-600 font-medium mb-6">${result.subtitle}</p>
-                <p class="text-gray-700 mb-8 text-lg leading-relaxed max-w-2xl mx-auto">${result.desc}</p>
+                <p class="text-gray-700 mb-6 text-lg leading-relaxed max-w-2xl mx-auto">${result.desc}</p>
                 
+                <div class="text-left bg-gray-50 rounded-2xl p-5 sm:p-6 mb-8 border border-gray-100 max-w-2xl mx-auto shadow-sm">
+                    <div class="mb-4">
+                        <h4 class="font-bold text-green-600 mb-1"><i class="fa-solid fa-circle-plus mr-1"></i> จุดแข็ง (Strengths)</h4>
+                        <p class="text-gray-600 text-sm pl-6">${result.strengths}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-orange-500 mb-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i> ข้อควรระวัง (Things to balance)</h4>
+                        <p class="text-gray-600 text-sm pl-6">${result.weaknesses}</p>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-2 gap-4 max-w-md mx-auto mb-8">
                     <div class="bg-blue-50 p-3 rounded-xl border border-blue-100">
                         <div class="text-xs text-blue-500 font-bold">ตรรกะ/เทคโนโลยี</div>
@@ -370,107 +380,52 @@
                     </div>
                 </div>
 
-                <div class="bg-gray-50 p-5 rounded-2xl shadow-inner inline-block text-left w-full max-w-2xl mx-auto border border-gray-100">
-                    <p class="font-bold text-purple-700 mb-3 text-lg"><i class="fa-solid fa-briefcase mr-2 text-purple-400"></i> ไอเดียอาชีพที่เข้ากับหนู:</p>
+                <div class="bg-white p-5 rounded-2xl shadow-md inline-block text-left w-full max-w-2xl mx-auto border-2 border-${result.color}-200">
+                    <p class="font-bold text-${result.color}-700 mb-3 text-lg"><i class="fa-solid fa-briefcase mr-2"></i> ไอเดียอาชีพที่เข้ากับหนู:</p>
                     <p class="text-gray-600 text-lg">${result.careers}</p>
                 </div>
             `;
+
+            generateAIPrompt();
         }
 
-        // --- 5. GAS AI Logic (ปลอดภัย 100%) ---
-        async function askAI() {
-            // ====================================================================
-            // ⚠️ คุณครูนำ URL ของ Google Apps Script ที่ Deploy เสร็จแล้วมาวางตรงนี้ครับ ⚠️
-            // ====================================================================
-            const GAS_URL = "https://script.google.com/macros/s/AKfycby694czbVPkGwJi5OD0GLsypcsFZGWPnAUGjEN00dnVb2TkXRoQ2FqKH7B8GUDd3ZyvOQ/exec"; 
+        function generateAIPrompt() {
+            let promptText = "สวัสดี AI! ฉันอยากให้คุณสวมบทบาทเป็น 'ผู้เชี่ยวชาญด้านแนะแนวและจิตวิทยาวัยรุ่น' ช่วยวิเคราะห์ตัวตนและแนะนำแนวทางการศึกษา/อาชีพให้ฉันแบบเจาะลึกที\n\nนี่คือข้อมูลคำตอบจากการทำแบบทดสอบค้นหาตัวตน 25 ข้อของฉัน (ครอบคลุม 5 มิติ: บุคลิกภาพ, วิชาการ, เป้าหมายรายได้, ความอดทนต่ออาชีพ, และอิคิไก):\n\n";
             
-            if (GAS_URL === "ใส่_URL_ของ_GOOGLE_APPS_SCRIPT_ที่คัดลอกมา_ตรงนี้" || GAS_URL === "") {
-                showAlert("ระบบยังไม่พร้อม 😅", "คุณครูอย่าลืมนำ URL จาก Google Apps Script (Web App) มาใส่ในโค้ดบรรทัดที่ 400 นะครับ เพื่อให้พี่ AI ทำงานได้ค่ะ!");
-                return;
-            }
-
-            document.getElementById('ai-btn').classList.add('hidden');
-            document.getElementById('ai-loading').classList.remove('hidden');
-            document.getElementById('ai-result-content').classList.add('hidden');
-
-            let answersText = "ข้อมูลนักเรียนจากการทำแบบทดสอบ 25 ข้อ (ครบ 5 มิติ):\n\n";
             userAnswers.forEach((ans, i) => {
-                answersText += `ข้อ ${i+1}. [มิติ: ${ans.dimension}]\nคำถาม: ${ans.question}\nคำตอบที่เลือก: ${ans.answer}\n\n`;
+                promptText += `ข้อ ${i+1}. [${ans.dimension}]\n- คำถาม: ${ans.question}\n- คำตอบของฉัน: ${ans.answer}\n\n`;
             });
 
-            const systemPrompt = `
-คุณคือ 'พี่แนะแนวใจดี' ผู้เชี่ยวชาญด้านการค้นหาตัวตนของวัยรุ่นมัธยมตามหลักจิตวิทยา (RIASEC) และหลักอิคิไก (Ikigai) บุคลิกของคุณคือน่ารัก อบอุ่น เป็นกันเอง ให้คำปรึกษาที่เข้าใจวัยรุ่น ไม่กดดัน และใช้ภาษาที่เป็นกันเองเหมือนพี่คุยกับน้อง (มีอิโมจิน่ารักๆ ประกอบ)
+            promptText += "รบกวนช่วยวิเคราะห์ข้อมูลทั้งหมดด้านบน แล้วสรุปให้ฉันตามหัวข้อดังนี้นะ:\n1. 🌟 สรุปตัวตนแบบ 360 องศา (ลักษณะนิสัยเด่น จุดแข็ง และจุดที่ควรพัฒนา)\n2. 📚 สายการเรียน ม.ปลาย หรือ คณะในมหาวิทยาลัยที่เหมาะกับฉันที่สุด พร้อมบอกเหตุผลแบบเจาะจง\n3. 💼 อาชีพในอนาคตที่ใช่ 3-5 อาชีพที่ตรงกับศักยภาพและเป้าหมายของฉัน (บอกข้อดีและสิ่งที่ต้องรับมือ)\n4. 🚀 คำแนะนำ How-to ในการพัฒนาตัวเองตั้งแต่วันนี้แบบเป็นรูปธรรม\n\nขอคำอธิบายแบบเป็นกันเอง อ่านง่าย จัดหน้าโดยใช้ Markdown เป็นข้อๆ และให้กำลังใจฉันด้วยนะ ขอบคุณมาก!";
 
-หน้าที่ของคุณ:
-รับข้อมูลคำตอบ 25 ข้อ ซึ่งครอบคลุม 5 มิติ (บุคลิกภาพ, วิชาการ, เป้าหมายรายได้, ความอดทนต่อเส้นทาง, สมดุลชีวิต)
-วิเคราะห์ข้อมูลทั้งหมดเพื่อหา "จุดเด่นร่วม" (Pattern) ของเด็กคนนี้ และเขียนรายงานผลลัพธ์แบบเจาะลึก (Personalized) โดยมีโครงสร้างดังนี้:
+            document.getElementById('ai-prompt-text').value = promptText;
+        }
 
-1. **🌟 สรุปตัวตนแบบ 360 องศา (Core Identity):** ทักทายอย่างอบอุ่น สรุปว่าจาก 25 ข้อ น้องเป็นคนสไตล์ไหน มีจุดเด่นอะไร
-2. **🧩 เจาะลึก 5 มิติของหนู (Deep Dive Analysis):** อธิบายความเชื่อมโยง เช่น ความชอบวิชาการของน้อง สอดคล้องกับเป้าหมายรายได้และสมดุลชีวิตที่น้องเลือกอย่างไร
-3. **📚 สายการเรียน/คณะที่เกิดมาเพื่อหนู (Education Path):** แนะนำสายการเรียน ม.ปลาย และคณะในมหาวิทยาลัยที่เหมาะสม พร้อมเหตุผลว่าทำไมถึงตอบโจทย์
-4. **💼 อาชีพในอนาคตที่ใช่ (Career Matches):** ยกตัวอย่างอาชีพ 3-4 อาชีพ ที่สอดคล้องกับ อิคิไก พร้อมบอกข้อดีและข้อท้าทาย
-5. **🚀 How-to เตรียมตัวฉบับเข้าใจง่าย (Next Steps):** แนะนำวิธีพัฒนาตัวเองตั้งแต่วันนี้ แบบไม่กดดัน และทิ้งท้ายด้วยคำพูดให้กำลังใจสุดพลัง
-
-ข้อกำหนดในการตอบ:
-- จัดรูปแบบข้อความให้อ่านง่าย ใช้ Markdown (หัวข้อตัวหนา, ขีดเส้นใต้, Bullet points)
-- ภาษาไทยเป็นธรรมชาติ วัยรุ่นอ่านแล้วรู้สึกเหมือนมีพี่ที่เก่งจิตวิทยามานั่งคุยด้วย
-            `;
-
-            // ส่งข้อมูลเป็น payload (GAS จะรับผ่าน e.postData.contents)
-            const payload = {
-                contents: [{ parts: [{ text: answersText }] }],
-                systemInstruction: { parts: [{ text: systemPrompt }] }
-            };
+        function copyPrompt() {
+            const promptTextArea = document.getElementById('ai-prompt-text');
+            promptTextArea.select();
+            promptTextArea.setSelectionRange(0, 99999); // สำหรับอุปกรณ์มือถือ
 
             try {
-                // ยิงคำขอไปที่ Google Apps Script ที่เราสร้างไว้แทน
-                const response = await fetch(GAS_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // เลี่ยง CORS
-                    body: JSON.stringify(payload)
-                });
-
-                if (!response.ok) {
-                    throw new Error(`เกิดข้อผิดพลาดในการเชื่อมต่อ (Status: ${response.status})`);
-                }
-
-                const data = await response.json();
+                // ใช้ execCommand เพื่อง่ายต่อการรันบนอุปกรณ์และ iframe ต่างๆ
+                document.execCommand("copy");
                 
-                // เช็คว่า GAS คืนค่า Error มาเองไหม
-                if(data.error) {
-                    throw new Error(data.error);
-                }
+                // เปลี่ยนสถานะปุ่มชั่วคราว
+                const btn = document.getElementById('copy-btn');
+                const originalHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fa-solid fa-check mr-2"></i> คัดลอกสำเร็จแล้ว!';
+                btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+                btn.classList.add('bg-green-500', 'hover:bg-green-600');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+                    btn.classList.remove('bg-green-500', 'hover:bg-green-600');
+                }, 3000);
 
-                let aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                if (aiResponseText) {
-                    let formattedText = aiResponseText
-                        .replace(/^### (.*$)/gim, '<h3>$1</h3>')
-                        .replace(/^## (.*$)/gim, '<h2>$1</h2>')
-                        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-                        .replace(/\*(.*?)\*/g, '<em>$1</em>')
-                        .replace(/\n\n/g, '</p><p>')
-                        .replace(/\n- (.*?)/g, '<br>• $1')
-                        .replace(/\n/g, '<br>');
-                    
-                    document.getElementById('ai-result-content').innerHTML = `<p>${formattedText}</p>`;
-                    document.getElementById('ai-result-content').classList.remove('hidden');
-                } else {
-                    throw new Error("ไม่มีข้อมูลตอบกลับจากระบบ AI");
-                }
-            } catch (error) {
-                console.error("System Error:", error);
-                document.getElementById('ai-result-content').innerHTML = `
-                    <div class="text-red-500 text-center bg-red-50 p-6 rounded-xl border border-red-100">
-                        <i class="fa-solid fa-triangle-exclamation text-3xl mb-3"></i>
-                        <p class="font-bold text-lg">เกิดข้อผิดพลาดในการประมวลผลนะคะ 😢</p>
-                        <p class="text-sm mt-2 text-red-400">ระบบอาจจะกำลังทำงานหนัก หรือตั้งค่า GAS ไม่สมบูรณ์</p>
-                        <p class="text-xs text-red-300 mt-2 font-mono">${error.message}</p>
-                    </div>`;
-                document.getElementById('ai-result-content').classList.remove('hidden');
-                document.getElementById('ai-btn').classList.remove('hidden'); 
-            } finally {
-                document.getElementById('ai-loading').classList.add('hidden');
+                showAlert("คัดลอกสำเร็จ! 🎉", "นำข้อความที่คัดลอก ไปวางในช่องแชทของ ChatGPT, Gemini, หรือ Claude เพื่อให้ AI วิเคราะห์แบบจัดเต็มเฉพาะคุณได้เลยครับ!");
+            } catch (err) {
+                showAlert("เกิดข้อผิดพลาด", "ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาคลุมดำข้อความและกดคัดลอก (Copy) ด้วยตัวเองนะครับ");
             }
         }
 
