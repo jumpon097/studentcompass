@@ -1,0 +1,18 @@
+{
+  "name": "เข็มทิศค้นหาตัวตน สู่เส้นทางที่ใช่",
+  "short_name": "ค้นหาตัวตน",
+  "description": "แบบทดสอบค้นหาความถนัด 25 ข้อ สำหรับนักเรียนมัธยม พร้อม AI วิเคราะห์ผล",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdf2f8",
+  "theme_color": "#fdf2f8",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
